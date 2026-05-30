@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Confatihomu — Clean Logo | White Background Marketplace</title>
+  <!-- Google Fonts + Tailwind + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui;
+      background: #ffffff;
+    }
+    .gradient-brand {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-gradient {
+      background: linear-gradient(100deg, #f97316, #ea580c);
+    }
+    .glass-card {
+      background: rgba(255, 247, 237, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+    .toast-notification {
+      position: fixed;
+      bottom: 80px;
+      right: 16px;
+      background: #2d1a0e;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 13px;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-left: 3px solid #f97316;
+    }
+    @media (max-width: 640px) {
+      .responsive-table thead { display: none; }
+      .responsive-table tr { display: block; margin-bottom: 1rem; border: 1px solid rgba(249,115,22,0.2); border-radius: 1rem; padding: 0.75rem; }
+      .responsive-table td { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px dashed rgba(0,0,0,0.05); }
+      .responsive-table td:last-child { border-bottom: none; }
+      .responsive-table td::before { content: attr(data-label); font-weight: 600; color: #f97316; margin-right: 1rem; }
+    }
+
+    /* Hero background with house image (limited to hero area only) */
+    .hero-bg-limited {
+      background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center 30%;
+      position: relative;
+    }
+    .hero-bg-limited::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 247, 237, 0.85);
+      pointer-events: none;
+    }
+    /* White background from categories line downwards */
+    .white-bg-section {
+      background: #ffffff;
+    }
+
+    /* Custom logo styling (CEMENT removed) */
+    .logo-confatihomu {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .logo-motto {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #6b7280;
+    }
+    @media (min-width: 640px) {
+      .logo-confatihomu { font-size: 2rem; }
+      .logo-motto { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app" class="min-h-screen flex flex-col relative z-0">
+  <!-- HEADER with UPDATED LOGO: Confatihomu + motto (no CEMENT) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-orange-200/60 shadow-sm">
+    <div class="container mx-auto px-4 sm:px-5 py-3 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo section: Confatihomu + motto (CEMENT removed) -->
+      <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group" onclick="navigateTo('marketplace')">
+        <div class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-md">
+          <i class="fas fa-home text-base sm:text-xl"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="logo-confatihomu font-extrabold gradient-brand">Confatihomu</div>
+          <div class="logo-motto flex items-center gap-1">
+            <i class="fas fa-heart text-orange-400 text-[8px]"></i> Building a better home for everybody.
+          </div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-4 lg:gap-6">
+        <button onclick="navigateTo('marketplace')" class="text-sm font-semibold text-gray-700 hover:text-orange-600">Browse</button>
+        <button onclick="openAuthModal()" class="text-sm font-semibold text-gray-700 hover:text-orange-600">Seller Sign In</button>
+        <button onclick="navigateTo('business')" class="text-sm font-semibold text-gray-700 hover:text-orange-600">For Business</button>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl"><i class="fas fa-bars"></i></button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 border-t px-4 py-3 flex flex-col gap-3 shadow-md">
+      <button onclick="navigateTo('marketplace'); toggleMobile()" class="text-left font-medium">Browse</button>
+      <button onclick="openAuthModal(); toggleMobile()" class="text-left font-medium">Seller Sign In</button>
+      <button onclick="navigateTo('business'); toggleMobile()" class="text-left font-medium">For Business</button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="flex-1"></main>
+
+  <footer class="bg-gray-900/90 backdrop-blur-sm text-gray-400 text-xs py-5 text-center border-t border-orange-800/30">
+    <div class="container mx-auto px-4">
+      <p>🏠 Building a better home for everybody. — Free marketplace for buyers & sellers</p>
+      <p class="text-[11px] opacity-60 mt-1">© 2025 Confatihomu · Empowering local businesses</p>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL: Seller Sign In with Terms & Privacy -->
+<div id="authModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+  <div class="bg-white/95 rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-orange-200 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold text-gray-800"><i class="fas fa-store text-orange-500 mr-2"></i>Seller Sign In</h3>
+      <button id="closeAuthModal" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+    </div>
+    <input type="email" id="sellerEmail" placeholder="Email address" class="w-full border border-orange-200 rounded-xl px-4 py-3 mb-3 text-gray-800">
+    <input type="text" id="sellerName" placeholder="Store name" class="w-full border border-orange-200 rounded-xl px-4 py-3 mb-3">
+    <input type="tel" id="sellerPhone" placeholder="Phone number" class="w-full border border-orange-200 rounded-xl px-4 py-3 mb-3">
+    <input type="text" id="sellerAddress" placeholder="Business address (for Google Maps)" class="w-full border border-orange-200 rounded-xl px-4 py-3 mb-4">
+    <div class="border border-orange-200 rounded-xl p-4 bg-orange-50/50 mb-4 max-h-48 overflow-y-auto text-xs text-gray-600">
+      <p class="font-bold text-orange-700">TERMS & CONDITIONS AND PRIVACY POLICY</p>
+      <p>By using this platform you agree that we are not a party to transactions. You must be 18+. Sellers are responsible for listings. We never sell your data.</p>
+    </div>
+    <div class="flex items-center gap-2 mb-5">
+      <input type="checkbox" id="agreeCheckbox" class="accent-orange-500">
+      <label class="text-sm text-gray-700">I agree to the Terms & Privacy Policy</label>
+    </div>
+    <button id="doSignInBtn" class="w-full btn-gradient py-3 rounded-xl font-bold text-white disabled:opacity-50" disabled>Access Dashboard →</button>
+  </div>
+</div>
+
+<script>
+  // ---------- GLOBAL STATE ----------
+  let currentSeller = null;
+  let globalProducts = [
+    { id: "g1", title: "Premium Portland Cement 50kg", price: "$8.50", location: "Kampala, UG", category: "Building Materials", img: "https://picsum.photos/id/15/400/260", sellerStore: "Jinja Hardware", sellerPhone: "+256700123001", sellerAddress: "Plot 12, Jinja Road, Kampala" },
+    { id: "g2", title: "Modern Oak Dining Table", price: "$450", location: "Nairobi, KE", category: "Furniture", img: "https://picsum.photos/id/106/400/260", sellerStore: "Urban Home", sellerPhone: "+254712345678", sellerAddress: "Westlands, Nairobi" },
+    { id: "g3", title: "LED Smart Ceiling Light", price: "$34.99", location: "Johannesburg", category: "Lighting", img: "https://picsum.photos/id/91/400/260", sellerStore: "Jinja Hardware", sellerPhone: "+256700123001", sellerAddress: "Plot 12, Jinja Road" },
+    { id: "g4", title: "Professional Drill Set", price: "$120", location: "Accra", category: "Tools", img: "https://picsum.photos/id/96/400/260", sellerStore: "Tools Planet", sellerPhone: "+233501234567", sellerAddress: "Spintex Road, Accra" }
+  ];
+  let sellersDB = {
+    "demo@confatihomu.com": {
+      id: "seller1", email: "demo@confatihomu.com", storeName: "Sarah's Hardware", phone: "+256700123456", address: "Shop 45, Kampala",
+      products: [
+        { id: "sp1", name: "Premium Cement 50kg", price: "$8.50", category: "Building Materials", img: "https://picsum.photos/id/15/400/260", views: 124 },
+        { id: "sp2", name: "LED Light", price: "$34.99", category: "Lighting", img: "https://picsum.photos/id/91/400/260", views: 89 }
+      ]
+    }
+  };
+
+  function syncMarketplace() {
+    let all = [];
+    Object.values(sellersDB).forEach(s => {
+      s.products.forEach(p => {
+        all.push({ ...p, sellerStore: s.storeName, sellerPhone: s.phone, sellerAddress: s.address, location: s.address.split(',')[0] });
+      });
+    });
+    globalProducts = [...all, ...globalProducts.filter(g => !g.id.includes("sp"))];
+  }
+
+  function showToast(msg) {
+    let t = document.createElement('div');
+    t.className = 'toast-notification';
+    t.innerHTML = `<i class="fas fa-info-circle text-orange-400 mr-2"></i>${msg}`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  function makeCall(phone) { if(phone) { window.location.href = `tel:${phone}`; showToast(`📞 Calling ${phone}`); } else showToast("No phone number"); }
+  function openWhatsApp(phone, product, store) {
+    if(!phone) { showToast("No WhatsApp"); return; }
+    let clean = phone.replace(/[^\d+]/g,''); if(!clean.startsWith('+')) clean='+'+clean;
+    window.open(`https://wa.me/${clean}?text=${encodeURIComponent(`Hi! I'm interested in "${product}" from ${store} on Confatihomu.`)}`,'_blank');
+  }
+  function openMap(addr, store) { if(addr) { window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`,'_blank'); showToast(`🗺️ Map for ${store}`); } else showToast("No address"); }
+
+  // ==================== RENDER MARKETPLACE (house background limited to hero, then white background) ====================
+  let searchTerm = "", activeCat = "all";
+  const cats = ["Building Materials","Furniture","Lighting","Tools","Decor"];
+
+  function renderMarketplace() {
+    syncMarketplace();
+    let filtered = globalProducts.filter(p => activeCat === "all" || p.category === activeCat);
+    if(searchTerm) filtered = filtered.filter(p => p.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    const heroHTML = `
+      <!-- Hero section with house background (limited) -->
+      <div class="hero-bg-limited">
+        <section class="relative py-8 sm:py-12">
+          <div class="container mx-auto px-4 sm:px-5 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+              <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-gray-900">Building a better home <span class="gradient-brand">for everybody.</span></h1>
+              <p class="text-gray-700 text-sm sm:text-base max-w-2xl mx-auto mt-4">A global marketplace for building materials, furniture and household items. Browse trusted businesses worldwide — see prices, photos, phone numbers and locations on the map.</p>
+            </div>
+            <div class="max-w-2xl mx-auto mt-10 mb-8">
+              <div class="relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 text-sm"></i>
+                <input type="text" id="heroSearchInput" placeholder="Search products, categories or sellers..." class="w-full h-12 rounded-full border border-orange-200 bg-white/80 pl-11 pr-5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+              </div>
+            </div>
+            <!-- Category pills (still inside hero, so house background ends after these) -->
+            <div class="flex gap-2 overflow-x-auto pb-4">
+              <button data-cat="all" class="cat-filter rounded-full px-5 py-2 text-sm font-semibold ${activeCat === 'all' ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-700'}">All</button>
+              ${cats.map(c => `<button data-cat="${c}" class="cat-filter rounded-full px-5 py-2 text-sm font-semibold ${activeCat === c ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-700'}">${c}</button>`).join('')}
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- Product grid section with pure white background (no house image) -->
+      <div class="white-bg-section py-8">
+        <div class="container mx-auto px-4 sm:px-5 lg:px-8">
+          <div id="productsGrid" class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            ${filtered.length === 0 ? '<div class="col-span-full text-center py-20 text-gray-400">No products found</div>' : 
+              filtered.map(p => `
+                <div class="rounded-2xl bg-white shadow-md border border-orange-100 overflow-hidden hover:shadow-xl transition">
+                  <img src="${p.img}" class="h-52 w-full object-cover">
+                  <div class="p-4">
+                    <div class="flex justify-between"><h3 class="font-bold text-gray-800">${p.title}</h3><span class="text-orange-600 font-bold">${p.price}</span></div>
+                    <div class="mt-2 space-y-1 text-xs"><div><i class="fas fa-store text-orange-500"></i> ${p.sellerStore}</div><div><i class="fas fa-phone-alt text-orange-500"></i> ${p.sellerPhone || 'Not provided'}</div><div><i class="fas fa-map-marker-alt text-orange-500"></i> ${p.location}</div><div><i class="fas fa-address-card"></i> ${p.sellerAddress || ''}</div></div>
+                    <div class="flex gap-2 mt-3">
+                      <button class="whatsapp flex-1 bg-green-50 text-green-700 py-2 rounded-full text-xs font-semibold" data-phone="${p.sellerPhone}" data-product="${p.title}" data-store="${p.sellerStore}"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                      <button class="call flex-1 bg-orange-50 text-orange-700 py-2 rounded-full text-xs font-semibold" data-phone="${p.sellerPhone}"><i class="fas fa-phone"></i> Call</button>
+                      <button class="map flex-1 bg-amber-50 text-amber-700 py-2 rounded-full text-xs font-semibold" data-address="${p.sellerAddress}" data-store="${p.sellerStore}"><i class="fas fa-map-marked-alt"></i> Map</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("mainContent").innerHTML = heroHTML;
+    document.getElementById("heroSearchInput")?.addEventListener("input", (e) => { searchTerm = e.target.value; renderMarketplace(); });
+    document.querySelectorAll(".cat-filter").forEach(btn => btn.addEventListener("click", (e) => { activeCat = btn.getAttribute("data-cat"); renderMarketplace(); }));
+    document.querySelectorAll(".whatsapp").forEach(btn => btn.addEventListener("click", (e) => openWhatsApp(btn.dataset.phone, btn.dataset.product, btn.dataset.store)));
+    document.querySelectorAll(".call").forEach(btn => btn.addEventListener("click", (e) => makeCall(btn.dataset.phone)));
+    document.querySelectorAll(".map").forEach(btn => btn.addEventListener("click", (e) => openMap(btn.dataset.address, btn.dataset.store)));
+  }
+
+  // ==================== SELLER DASHBOARD ====================
+  function renderSellerDashboard() {
+    if(!currentSeller) { renderMarketplace(); return; }
+    const seller = currentSeller;
+    const totalViews = seller.products.reduce((s,p)=>s+(p.views||0),0);
+    const html = `
+      <div class="min-h-screen bg-gradient-to-br from-orange-50 to-amber-50/70 py-8">
+        <div class="container mx-auto px-4">
+          <div class="flex justify-between items-center mb-6">
+            <div><h1 class="text-3xl font-bold text-gray-800"><i class="fas fa-chart-line text-orange-500"></i> Seller Dashboard</h1><p class="text-gray-600">${seller.storeName} · ${seller.email}</p></div>
+            <button id="logoutBtn" class="bg-orange-500 text-white px-5 py-2 rounded-full text-sm">Sign Out</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+            <div class="bg-white/80 rounded-xl p-5 shadow"><i class="fas fa-eye text-orange-500"></i><div class="text-2xl font-bold">${totalViews}</div><div>Total Views</div></div>
+            <div class="bg-white/80 rounded-xl p-5 shadow"><i class="fas fa-cubes text-orange-500"></i><div class="text-2xl font-bold">${seller.products.length}</div><div>Active Listings</div></div>
+            <div class="bg-white/80 rounded-xl p-5 shadow"><i class="fas fa-star text-amber-500"></i><div class="text-2xl font-bold">4.9</div><div>Rating</div></div>
+          </div>
+          <div class="bg-white/90 rounded-xl shadow p-5 mb-6">
+            <h3 class="font-bold text-lg mb-3"><i class="fas fa-user-edit text-orange-500"></i> Business Profile</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label>Phone</label><input id="editPhone" value="${seller.phone}" class="w-full border rounded-lg p-2"></div><div><label>Address (for Maps)</label><input id="editAddress" value="${seller.address}" class="w-full border rounded-lg p-2"></div></div>
+            <button id="updateProfileBtn" class="mt-3 bg-orange-500 text-white px-4 py-1 rounded-full text-sm">Update Profile</button>
+          </div>
+          <div class="bg-white/90 rounded-xl shadow overflow-hidden">
+            <div class="p-4 border-b flex justify-between"><h3 class="font-bold">Your Products</h3><button id="openProductModal" class="bg-orange-500 text-white px-4 py-1 rounded-full text-sm">+ Add Product</button></div>
+            <table class="w-full text-sm"><thead class="bg-orange-50"><tr><th class="p-3">Product</th><th>Price</th><th>Category</th><th>Views</th><th>Actions</th></tr></thead><tbody id="sellerProductsTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("mainContent").innerHTML = html;
+    renderSellerTable(seller);
+    document.getElementById("logoutBtn").onclick = () => { currentSeller = null; renderMarketplace(); };
+    document.getElementById("updateProfileBtn").onclick = () => {
+      seller.phone = document.getElementById("editPhone").value;
+      seller.address = document.getElementById("editAddress").value;
+      showToast("Profile updated");
+      renderSellerDashboard();
+      renderMarketplace();
+    };
+    document.getElementById("openProductModal").onclick = () => showAddModal(seller);
+  }
+
+  function renderSellerTable(seller) {
+    let tbody = document.getElementById("sellerProductsTable");
+    if(!tbody) return;
+    tbody.innerHTML = seller.products.map(p => `
+      <tr class="border-b"><td class="p-3 flex items-center gap-2"><img src="${p.img}" class="w-8 h-8 rounded object-cover"> ${p.name}</td><td class="p-3">${p.price}</td><td class="p-3">${p.category}</td><td class="p-3">${p.views||0}</td><td class="p-3"><button class="delete-prod text-red-500" data-id="${p.id}"><i class="fas fa-trash"></i></button></td></tr>
+    `).join('');
+    document.querySelectorAll(".delete-prod").forEach(btn => {
+      btn.onclick = () => {
+        seller.products = seller.products.filter(p => p.id !== btn.dataset.id);
+        renderSellerDashboard();
+        renderMarketplace();
+      };
+    });
+  }
+
+  function showAddModal(seller) {
+    const modal = document.createElement('div');
+    modal.className = "fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4";
+    modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3 class="font-bold text-lg mb-3"><i class="fas fa-plus-circle text-orange-500"></i> New Product</h3><input id="prodName" placeholder="Product name" class="w-full border rounded-xl p-2 mb-2"><input id="prodPrice" placeholder="Price" class="w-full border rounded-xl p-2 mb-2"><select id="prodCat" class="w-full border rounded-xl p-2 mb-4"><option>Building Materials</option><option>Furniture</option><option>Lighting</option><option>Tools</option><option>Decor</option></select><input type="file" id="prodImg" accept="image/*" class="mb-4"><div class="flex gap-2"><button id="confirmAdd" class="bg-orange-500 text-white px-4 py-2 rounded-full flex-1">Publish</button><button id="cancelAdd" class="bg-gray-200 px-4 py-2 rounded-full flex-1">Cancel</button></div></div>`;
+    document.body.appendChild(modal);
+    document.getElementById("cancelAdd").onclick = () => modal.remove();
+    document.getElementById("confirmAdd").onclick = async () => {
+      let name = document.getElementById("prodName").value.trim();
+      let price = document.getElementById("prodPrice").value.trim();
+      let cat = document.getElementById("prodCat").value;
+      let file = document.getElementById("prodImg").files[0];
+      let imgUrl = "https://picsum.photos/id/42/400/260";
+      if(file) {
+        let reader = new FileReader();
+        imgUrl = await new Promise(resolve => { reader.onload = e => resolve(e.target.result); reader.readAsDataURL(file); });
+      }
+      let newProd = { id: Date.now().toString(), name, price, category: cat, img: imgUrl, views: 0 };
+      seller.products.push(newProd);
+      modal.remove();
+      renderSellerDashboard();
+      renderMarketplace();
+    };
+  }
+
+  // ==================== AUTH ====================
+  const authModal = document.getElementById("authModal");
+  const agreeCheck = document.getElementById("agreeCheckbox");
+  const signBtn = document.getElementById("doSignInBtn");
+  agreeCheck?.addEventListener("change", () => signBtn.disabled = !agreeCheck.checked);
+  function openAuthModal() { authModal.classList.remove("hidden"); }
+  function closeAuthModal() { authModal.classList.add("hidden"); }
+  document.getElementById("closeAuthModal")?.addEventListener("click", closeAuthModal);
+  window.addEventListener("click", (e) => { if(e.target === authModal) closeAuthModal(); });
+  document.getElementById("doSignInBtn")?.addEventListener("click", () => {
+    if(!agreeCheck.checked) { alert("Accept terms"); return; }
+    let email = document.getElementById("sellerEmail").value.trim();
+    let store = document.getElementById("sellerName").value.trim();
+    let phone = document.getElementById("sellerPhone").value.trim();
+    let addr = document.getElementById("sellerAddress").value.trim();
+    if(!email) { alert("Email required"); return; }
+    let seller = sellersDB[email];
+    if(!seller) {
+      seller = { id: "s"+Date.now(), email, storeName: store || "My Store", phone: phone || "+256", address: addr || "Kampala", products: [] };
+      sellersDB[email] = seller;
+    } else {
+      if(store) seller.storeName = store;
+      if(phone) seller.phone = phone;
+      if(addr) seller.address = addr;
+    }
+    currentSeller = seller;
+    closeAuthModal();
+    renderSellerDashboard();
+  });
+
+  function navigateTo(view) {
+    if(view === 'marketplace') renderMarketplace();
+    else if(view === 'business') renderBusinessPage();
+    else if(view === 'dashboard' && currentSeller) renderSellerDashboard();
+    else if(view === 'dashboard' && !currentSeller) openAuthModal();
+    let mobile = document.getElementById("mobileMenu");
+    if(mobile) mobile.classList.add("hidden");
+  }
+  function renderBusinessPage() {
+    document.getElementById("mainContent").innerHTML = `<div class="py-24 text-center"><i class="fas fa-store text-6xl text-orange-500 mb-4"></i><h2 class="text-3xl font-bold">Sell on Confatihomu</h2><p class="text-gray-600 max-w-md mx-auto mt-2">Reach thousands of buyers. Free listings, real analytics, and direct contact.</p><button onclick="openAuthModal()" class="mt-6 bg-orange-500 text-white px-6 py-2 rounded-full">Sign In as Seller</button></div>`;
+  }
+  function toggleMobile() { document.getElementById("mobileMenu")?.classList.toggle("hidden"); }
+  document.getElementById("mobileMenuBtn")?.addEventListener("click", toggleMobile);
+  window.navigateTo = navigateTo;
+  window.openAuthModal = openAuthModal;
+  window.toggleMobile = toggleMobile;
+  renderMarketplace();
+</script>
+</body>
+</html>
